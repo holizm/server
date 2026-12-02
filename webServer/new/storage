@@ -16,12 +16,18 @@ handle @storageHost {
         }
         @extensionless path_regexp ^/[^.]+$
         @image path_regexp image ^(.*)\.webp$
+        @defaultImage path_regexp defaultImage ^(.*/00000000-0000-0000-0000-000000000000(/[0-9]+)?(/[0-9]+)?)\.webp$
         @audio path_regexp audio ^(.*)\.mp3$
         @video path_regexp video ^(.*)\.mp4$
         @file path_regexp \.[^/]+$
         header @file Access-Control-Allow-Origin *
         route {
             rewrite @extensionless {path}.webp
+            handle @defaultImage {
+                header Cache-Control "no-cache"
+                rewrite * /image/resize{re.defaultImage.1}
+                reverse_proxy 127.0.0.1:${storageApiPort}
+            }
             file_server {
                 pass_thru
             }
