@@ -1,12 +1,14 @@
 import assert from 'assert/strict'
 import test from 'node:test'
+import { stripVTControlCharacters } from 'util'
 import { runOnTerminalAsync } from '../scripts/terminal.js'
 
 test('the server machine command outputs a hardware table', async () => {
     const script = new URL('./machine', import.meta.url).pathname
     const output = await runOnTerminalAsync(`'${script}'`, { throwOnError: true })
-    assert.match(output, /^Hardware\s+Detected\s+Expected\s+Status/m)
-    assert.match(output, /^CPU cores\b/m)
-    assert.match(output, /^RAM\b/m)
-    assert.doesNotMatch(output, /BIOS date|Windowing system/)
+    const table = stripVTControlCharacters(output)
+    assert.match(table, /^Hardware\s+Detected\s+Expected\s+Status/m)
+    assert.match(table, /^CPU cores\b/m)
+    assert.match(table, /^RAM\b/m)
+    assert.doesNotMatch(table, /BIOS date|Windowing system/)
 })
