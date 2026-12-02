@@ -1,37 +1,8 @@
 #!/usr/bin/env node
-import { clear } from '../scripts/terminal.js'
 
-clear()
+import formatMachineTable from '../scripts/machineInfo/formatMachineTable.js'
+import getMachineRows from '../scripts/machineInfo/getMachineRows.js'
+import { runOnTerminal } from '../scripts/terminal.js'
 
-import { writeFileSync, readFileSync } from "fs"
-import { hostname } from "os"
-import { runOnTerminal } from "../scripts/terminal.js"
-
-const getIp = () => runOnTerminal("hostname -I | awk '{print $1}'").trim()
-const getOs = () => runOnTerminal("lsb_release -d | awk -F'\t' '{print $2}'").trim()
-const getRam = () => Number(runOnTerminal("free -m | awk '/^Mem:/{print $2}'").trim())
-const getCpuCores = () => Number(runOnTerminal("nproc").trim())
-const getStorageCapacity = () => Number(runOnTerminal("df -BG / | awk 'NR==2 {print $2}' | sed 's/G//g'").trim())
-const getStorageType = () => {
-    try {
-        const rota = runOnTerminal("lsblk -dno ROTA 2>/dev/null | head -n1").trim()
-        return rota === "0" ? "SSD" : rota === "1" ? "HDD" : "Unknown"
-    } catch { return "Unknown" }
-}
-const getUptimeInDays = () => {
-    const s = Number(readFileSync("/proc/uptime", "utf8").split(" ")[0])
-    return Math.floor(s / 86400)
-}
-
-const data = {
-    ip: getIp(),
-    hostname: hostname(),
-    os: getOs(),
-    ram: getRam(),
-    cpuCores: getCpuCores(),
-    storageCapacity: getStorageCapacity(),
-    storageType: getStorageType(),
-    uptimeInDays: getUptimeInDays()
-}
-
-writeFileSync("/holism/machine.json", JSON.stringify(data, null, 2))
+const rows = getMachineRows(command => runOnTerminal(command, false, true), process.argv.includes('--workstation'))
+console.log(formatMachineTable(rows))

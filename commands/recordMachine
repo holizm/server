@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+
+import { writeFileSync } from 'fs'
+import { hostname } from 'os'
+import { getContent } from '../scripts/os.js'
+import {
+    clear,
+    runOnTerminal,
+} from '../scripts/terminal.js'
+
+clear()
+
+const getIp = () => runOnTerminal(`hostname -I | awk '{print $1}'`).trim()
+const getOs = () => runOnTerminal(`lsb_release -d | awk -F'\t' '{print $2}'`).trim()
+const getRam = () => Number(runOnTerminal(`free -m | awk '/^Mem:/{print $2}'`).trim())
+const getCpuCores = () => Number(runOnTerminal('nproc').trim())
+const getStorageCapacity = () => Number(runOnTerminal(`df -BG / | awk 'NR==2 {print $2}' | sed 's/G//g'`).trim())
+const getStorageType = () => {
+    const rota = runOnTerminal('lsblk -dno ROTA 2>/dev/null | head -n1').trim()
+    return rota === '0' ? 'SSD' : rota === '1' ? 'HDD' : 'Unknown'
+}
+const getUptimeInDays = () => {
+    const seconds = Number(getContent('/proc/uptime').split(' ')[0])
+    return Math.floor(seconds / 86400)
+}
+
+const data = {
+    cpuCores: getCpuCores(),
+    hostname: hostname(),
+    ip: getIp(),
+    os: getOs(),
+    ram: getRam(),
+    storageCapacity: getStorageCapacity(),
+    storageType: getStorageType(),
+    uptimeInDays: getUptimeInDays(),
+}
+
+writeFileSync('/holism/machine.json', JSON.stringify(data, null, 2))
