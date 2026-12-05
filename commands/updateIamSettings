@@ -18,10 +18,7 @@ settings.iam = {
 for (const client of ['site', 'adminApi']) {
     const credentials = new Map()
     const sources = [
-        settings.production?.[client]?.iamClientSecrets,
-        client === 'site' ? settings.iamClientSecrets : undefined,
         settings[client]?.iamClientSecrets,
-        incoming.production?.[client]?.iamClientSecrets,
         incoming[client]?.iamClientSecrets,
     ]
     for (const entries of sources) {
