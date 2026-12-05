@@ -15,14 +15,27 @@ settings.iam = {
     ...settings.iam,
     ...incoming.iam,
 }
-const entries = incoming.production?.adminApi?.iamClientSecrets || []
-settings.production ??= {}
-settings.production.adminApi ??= {}
-const credentials = new Map()
-for (const entry of [...settings.production.adminApi.iamClientSecrets || [], ...entries]) {
-    credentials.set(`${entry.domain}/${entry.realm || ''}`, entry)
+for (const client of ['site', 'adminApi']) {
+    const credentials = new Map()
+    const sources = [
+        settings.production?.[client]?.iamClientSecrets,
+        client === 'site' ? settings.iamClientSecrets : undefined,
+        settings[client]?.iamClientSecrets,
+        incoming.production?.[client]?.iamClientSecrets,
+        incoming[client]?.iamClientSecrets,
+    ]
+    for (const entries of sources) {
+        for (const entry of entries || []) {
+            credentials.set(`${entry.domain}/${entry.realm || ''}`, entry)
+        }
+    }
+    if (credentials.size) {
+        settings[client] = {
+            ...settings[client],
+            iamClientSecrets: [...credentials.values()],
+        }
+    }
 }
-settings.production.adminApi.iamClientSecrets = [...credentials.values()]
 const temporary = `${target}.temporary`
 fs.writeFileSync(temporary, `${JSON.stringify(settings, null, 4)}\n`, { mode: 0o600 })
 fs.renameSync(temporary, target)
