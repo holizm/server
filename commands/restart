@@ -10,7 +10,9 @@ import {
 import {
     getDirs,
     isFile,
+    isSite,
 } from '../scripts/os.js'
+import siteProxyEnvironment from '../scripts/siteProxyEnvironment.js'
 import {
     clear,
     runOnTerminal,
@@ -35,7 +37,10 @@ const restartProcess = params => {
     if (isFile(packageFile) || isFile(`${processPath}/index.html`)) {
         const pid = runOnTerminal(`pm2 pid ${fullProcessName}`, false, true).trim()
         if (pid && pid !== '0') {
-            runOnTerminal(`pm2 restart ${fullProcessName} --update-env`, true)
+            const site = isSite(params)
+            const command = `pm2 restart ${fullProcessName} --update-env`
+            runOnTerminal(site ? `${siteProxyEnvironment} ${command}` : command, true)
+            if (site) runOnTerminal('pm2 save', true)
             return
         }
         runOnTerminal(`cd '${processPath}' && start`, true)
@@ -56,7 +61,7 @@ const restartProcess = params => {
     warning('What to restart?')
 }
 
-const restart = params => {
+export const restart = params => {
     const resolved = extract(params)
     if (resolved.level === 'process') {
         restartProcess(resolved)
@@ -80,7 +85,7 @@ const restart = params => {
     }
 }
 
-const isMain = import.meta.url === pathToFileURL(process.argv[1]).href
+const isMain = import.meta.url === pathToFileURL(process.argv[1] || '').href
 if (isMain) {
     restart({
         directoryPath: process.cwd(),

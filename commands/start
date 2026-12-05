@@ -18,6 +18,7 @@ import {
 } from '../scripts/logger.js'
 import getComposePort from '../scripts/getComposePort.js'
 import getListeningPort from '../scripts/getListeningPort.js'
+import siteProxyEnvironment from '../scripts/siteProxyEnvironment.js'
 import startInstance from '../scripts/startInstance.js'
 
 clear()
@@ -34,7 +35,7 @@ const startProcess = params => {
         runOnTerminal(`pm2 start serve --name ${fullProcessName} -- -s . -l ${port}`, true)
     }
     else if (isSite(params)) {
-        runOnTerminal(`PORT=${port} pm2 start server/entry.express.js --name ${fullProcessName}`, true)
+        runOnTerminal(`PORT=${port} ${siteProxyEnvironment} pm2 start server/entry.express.js --name ${fullProcessName} --update-env`, true)
     }
     else {
         warning('Unknown process')

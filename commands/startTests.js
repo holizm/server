@@ -37,6 +37,6 @@ mock.module('../scripts/terminal.js', { exports: {
 
 test('Starts an unregistered published site despite the expected missing-process PID response', async () => {
     await import('./start')
-    assert.ok(calls.includes('PORT=41000 pm2 start server/entry.express.js --name sampleSite'))
+    assert.ok(calls.includes('PORT=41000 PROTOCOL_HEADER=x-forwarded-proto HOST_HEADER=x-forwarded-host pm2 start server/entry.express.js --name sampleSite --update-env'))
     assert.equal(calls.at(-1), 'pm2 save')
 })
