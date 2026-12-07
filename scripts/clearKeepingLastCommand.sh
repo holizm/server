@@ -3,7 +3,7 @@ clearKeepingLastCommand() {
         return 0
     fi
 
-    command clear -x 2>/dev/null || return 0
+    command clear 2>/dev/null || return 0
     printf '$'
     printf ' %q' "$@"
     printf '\n'

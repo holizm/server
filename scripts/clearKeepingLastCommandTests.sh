@@ -9,8 +9,9 @@ output=$(clearKeepingLastCommand check folder)
 output=$(TERM=xterm script --quiet --return --command '
     . "$clearCommandScript"
     clearKeepingLastCommand check "two words" "\$value"
+    echo result
 ' /dev/null)
-[[ $output == "$(TERM=xterm clear -x)"'$ check two\ words \$value'$'\r' ]]
+[[ $output == $'\e[H\e[2J\e[3J''$ check two\ words \$value'$'\r\nresult\r' ]]
 
 output=$(TERM=dumb script --quiet --return --command '
     . "$clearCommandScript"
