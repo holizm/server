@@ -4,11 +4,11 @@ import { writeFileSync } from 'fs'
 import { hostname } from 'os'
 import { getContent } from '../scripts/os.js'
 import {
-    clear,
+    clearKeepingLastCommand,
     runOnTerminal,
 } from '../scripts/terminal.js'
 
-clear()
+clearKeepingLastCommand()
 
 const getIp = () => runOnTerminal(`hostname -I | awk '{print $1}'`).trim()
 const getOs = () => runOnTerminal(`lsb_release -d | awk -F'\t' '{print $2}'`).trim()

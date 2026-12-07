@@ -10,9 +10,7 @@ import { error, info } from './logger.js'
 
 const execAsync = promisify(exec)
 
-export const clear = () => {
-    process.stdout.write('\x1Bc')
-}
+export { default as clearKeepingLastCommand } from './clearKeepingLastCommand.js'
 
 export const runOnTerminal = (command, throwOnError, hideError) => {
     try {

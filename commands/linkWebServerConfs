@@ -2,12 +2,12 @@
 
 import path from 'path'
 import {
-    clear,
+    clearKeepingLastCommand,
     runOnTerminal,
 } from '../scripts/terminal.js'
 import { createDirIfNotExists } from '../scripts/os.js'
 
-clear()
+clearKeepingLastCommand()
 
 const home = process.env.HOME
 const cwd = process.cwd()

@@ -23,7 +23,7 @@ mock.module('../scripts/getComposePort.js', { defaultExport: () => '41000' })
 mock.module('../scripts/getListeningPort.js', { defaultExport: () => '' })
 mock.module('../scripts/startInstance.js', { defaultExport: () => {} })
 mock.module('../scripts/terminal.js', { exports: {
-    clear: () => {},
+    clearKeepingLastCommand: () => {},
     runOnTerminal: (command, throwOnError, hideError) => {
         calls.push(command)
         if (command.startsWith('pm2 pid ')) {

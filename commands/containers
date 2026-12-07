@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-clear
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../scripts/clearKeepingLastCommand.sh"
+clearKeepingLastCommand "${0##*/}"
 containerFormat='table {{.ID}}\t{{.Image}}\t{{.RunningFor}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}'
 
 if [ $# -eq 0 ]; then

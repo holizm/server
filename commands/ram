@@ -1,6 +1,7 @@
 #!/bin/bash
 
-clear
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../scripts/clearKeepingLastCommand.sh"
+clearKeepingLastCommand "${0##*/}"
 free -h | awk '
 NR==2 {
     print "========================================"

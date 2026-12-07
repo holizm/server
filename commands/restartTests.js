@@ -19,7 +19,7 @@ mock.module('../scripts/extract.js', { defaultExport: ({ process }) => {
     return params
 } })
 mock.module('../scripts/terminal.js', { namedExports: {
-    clear: () => {},
+    clearKeepingLastCommand: () => {},
     runOnTerminal: command => {
         calls.push(command)
         if (command.startsWith('pm2 pid ')) return '123'

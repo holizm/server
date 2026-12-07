@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-clear
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../scripts/clearKeepingLastCommand.sh"
+clearKeepingLastCommand "${0##*/}"
 . '/holism/server/scripts/logger.sh'
 
 info 'CONTAINER     NAME     CPU     MEM USAGE/LIMIT     BLOCK I/O'

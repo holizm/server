@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-clear
+. "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../scripts/clearKeepingLastCommand.sh"
+clearKeepingLastCommand "${0##*/}"
 if [[ ${1:-} != '--once' ]]; then
     exec watch --interval 2 --no-title --no-wrap --exec "$(readlink -f "$0")" --once
 fi

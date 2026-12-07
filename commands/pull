@@ -8,11 +8,11 @@ import {
 } from '../scripts/os.js'
 import extract from '../scripts/extract.js'
 import {
-    clear,
+    clearKeepingLastCommand,
     runOnTerminal,
 } from '../scripts/terminal.js'
 
-clear()
+clearKeepingLastCommand()
 
 const pull = async params => {
     const {

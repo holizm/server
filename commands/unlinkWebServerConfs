@@ -2,9 +2,9 @@
 
 import fs from 'fs'
 import path from 'path'
-import { clear } from '../scripts/terminal.js'
+import { clearKeepingLastCommand } from '../scripts/terminal.js'
 
-clear()
+clearKeepingLastCommand()
 
 const cwd = process.cwd()
 const confDirectory = '/etc/nginx/conf.d'

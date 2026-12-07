@@ -8,7 +8,7 @@ import {
 } from '../scripts/os.js'
 import extract from '../scripts/extract.js'
 import {
-    clear,
+    clearKeepingLastCommand,
     runOnTerminal,
 } from '../scripts/terminal.js'
 import {
@@ -21,7 +21,7 @@ import getListeningPort from '../scripts/getListeningPort.js'
 import siteProxyEnvironment from '../scripts/siteProxyEnvironment.js'
 import startInstance from '../scripts/startInstance.js'
 
-clear()
+clearKeepingLastCommand()
 
 const startProcess = params => {
     const {

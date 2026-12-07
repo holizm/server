@@ -14,7 +14,7 @@ import {
 import loadGeneratorSettings from '../scripts/loadGeneratorSettings.js'
 import generateForDirectory from '../scripts/generateForDirectory.js'
 import extract from '../scripts/extract.js'
-import { clear } from '../scripts/terminal.js'
+import { clearKeepingLastCommand } from '../scripts/terminal.js'
 import generateBackupAndRestore from '../scripts/generateBackupAndRestore.js'
 import parseGenerateArguments from '../scripts/parseGenerateArguments.js'
 import readGeneratorTenants from '../scripts/readGeneratorTenants.js'
@@ -23,7 +23,7 @@ if (process.getuid?.() === 0) {
     errorAndExit('This command must not be run by the root user')
 }
 
-clear()
+clearKeepingLastCommand()
 
 const findDirectories = () => {
     const dirs = getDirs().filter(d => !excludedDirs.includes(d))

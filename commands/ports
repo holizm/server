@@ -2,7 +2,7 @@
 
 import os from 'os'
 import {
-    clear,
+    clearKeepingLastCommand,
     runOnTerminal,
 } from '../scripts/terminal.js'
 import { info } from '../scripts/logger.js'
@@ -11,7 +11,7 @@ import getComposePort from '../scripts/getComposePort.js'
 import getListeningPort from '../scripts/getListeningPort.js'
 import getReverseProxyPort from '../scripts/getReverseProxyPort.js'
 
-clear()
+clearKeepingLastCommand()
 
 const directoryPath = process.cwd()
 

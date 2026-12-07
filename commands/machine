@@ -3,11 +3,11 @@
 import formatMachineTable from '../scripts/machineInfo/formatMachineTable.js'
 import getMachineRows from '../scripts/machineInfo/getMachineRows.js'
 import {
-    clear,
+    clearKeepingLastCommand,
     runOnTerminal,
 } from '../scripts/terminal.js'
 
-clear()
+clearKeepingLastCommand()
 
 const rows = getMachineRows(command => runOnTerminal(command, false, true), process.argv.includes('--workstation'))
 console.log(formatMachineTable(rows))
