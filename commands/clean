@@ -33,6 +33,7 @@ if command -v logrotate >/dev/null && [[ -f /etc/logrotate.conf ]]; then
     runCleanup 'Rotate system logs' logrotate /etc/logrotate.conf
 fi
 runCleanup 'Remove journal archives older than 14 days' journalctl --rotate --vacuum-time=14d
+runCleanup 'Delete broken and expired certificates' "$scriptDirectory/../commands/deleteCertificates"
 
 runCleanup 'Clean the system Docker daemon' cleanDocker /run/docker.sock
 
